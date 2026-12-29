@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Analyzer Game | DSA Toolkit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>DSA Toolkit</h1>
+        </div>
+
+        <nav>
+            <a class="hm" href="index.html">Home</a>
+            <a class="tp" href="topics.html">Topics</a>
+            <a class="nag" href="analyzer.html">Number Analyzer Game</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <div>
+            <h2>Number Analyzer Game</h2>
+        </div>
+
+        {% if count == None %}
+
+        <form action="analyzer.html" method="POST">
+            <label>How many numbers do you want to enter?</label>
+            <input type="number" name="count" min="1" required>
+            <button type="submit">Enter</button>
+        </form>
+
+        {% elif not analyzed %}
+
+        <form action="analyzer.html" method="POST">
+
+            <input type="hidden" name="count" value="{{ count }}">
+
+            {% for number in numbers %}
+                <input type="hidden" name="numbers" value="{{ number }}">
+            {% endfor %}
+
+            <label>Enter Number {{ next_number }}</label>
+            <input type="number" name="numbers" required autofocus>
+
+            <button type="submit">Enter</button>
+
+        </form>
+
+        {% else %}
+
+        <h3>Analysis Result</h3>
+
+        <div>
+            <p>Entered Numbers: {{ total_num }}</p>
+            <p>Total Count: {{ total_len }}</p>
+            <p>Largest Number: {{ larze_num }}</p>
+            <p>Smallest Number: {{ smallest_num }}</p>
+        </div>
+
+        <a href="analyzer.html">Try Again</a>
+
+        {% endif %}
+
+        <div>
+           <a class="indxbtt" href="index.html"><button>Go to Home</button></a>
+           <a class="indxbtg" href="topics.html"><button>Read DSA Topics</button></a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 DSA Toolkit | Built for Learning</p>
+    </footer>
+
+</body>
+</html>
